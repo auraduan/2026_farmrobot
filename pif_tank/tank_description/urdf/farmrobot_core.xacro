@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
 
-  <!-- Dimensions and Properties for YP100 Tank Chassis -->
+  <!-- Dimensions and Properties for farmrobot Chassis -->
   <xacro:property name="chassis_length" value="0.300"/>
   <xacro:property name="chassis_width" value="0.180"/>
   <xacro:property name="chassis_height" value="0.080"/>

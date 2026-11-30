@@ -8,7 +8,7 @@ from launch_ros.parameter_descriptions import ParameterValue
 
 def generate_launch_description():
     pkg_share = get_package_share_directory('tank_description')
-    default_model_path = os.path.join(pkg_share, 'urdf', 'yp100_tank.urdf.xacro')
+    default_model_path = os.path.join(pkg_share, 'urdf', 'farmrobot.urdf.xacro')
     default_rviz_config_path = os.path.join(pkg_share, 'rviz', 'tank_model.rviz')
 
     use_sim_time = LaunchConfiguration('use_sim_time', default='false')
@@ -19,6 +19,8 @@ def generate_launch_description():
     node_robot_state_publisher = Node(
         package='robot_state_publisher',
         executable='robot_state_publisher',
+        name='farmrobot_state_publisher',
+        remappings=[('robot_description', '/farmrobot/robot_description')],
         output='screen',
         parameters=[{
             'robot_description': robot_description,
@@ -29,7 +31,8 @@ def generate_launch_description():
     node_joint_state_publisher_gui = Node(
         package='joint_state_publisher_gui',
         executable='joint_state_publisher_gui',
-        name='joint_state_publisher_gui'
+        name='farmrobot_joint_state_publisher_gui',
+        remappings=[('robot_description', '/farmrobot/robot_description')]
     )
 
     node_rviz = Node(

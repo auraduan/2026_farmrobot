@@ -1,4 +1,4 @@
-# 🤖履带式机器人仿真（ROS 2 Humble + Gazebo Classic）
+# 🤖farmrobot 履带式机器人仿真（ROS 2 Humble + Gazebo Classic）
 
 本仓库提供 ** PIF TANK ** 履带式机器人的独立仿真包，在 **Ubuntu 22.04 LTS** 上使用 **ROS 2 Humble** 和 **Gazebo Classic（Gazebo 11）** 运行。
 
@@ -105,7 +105,7 @@ ros2 run tank_bringup teleop_wasd
 ros2 launch tank_bringup tank_pointcloud.launch.py
 ```
 
-展示窗口会用 `PointCloud2` 显示 `/scan_cloud`。点云来自 `/scan` 的单层水平扫描，机器人移动时会实时更新。原始 `/scan` 仍可用于 SLAM 和导航。原生安装需要 `ros-humble-rviz2` 和 `ros-humble-pointcloud-to-laserscan`，下方 Docker 方案已安装这两个包。
+展示窗口会用 `PointCloud2` 显示 `/farmrobot/scan_cloud`。点云来自 `/farmrobot/scan` 的单层水平扫描，机器人移动时会实时更新。原始 `/farmrobot/scan` 仍可用于 SLAM 和导航。原生安装需要 `ros-humble-rviz2` 和 `ros-humble-pointcloud-to-laserscan`，下方 Docker 方案已安装这两个包。
 
 在 Windows 的 WSLg 中，从外层 `robot/` 目录执行以下命令。该目录下应同时有 `Dockerfile` 和 `pif_tank/` 源码目录。若只有前面克隆的 ROS 2 源码，请使用上面的原生启动方式。
 
@@ -170,7 +170,7 @@ ros2 launch tank_bringup tank_nav.launch.py map:="$HOME/ros2_ws/maps/my_map.yaml
 
 | 参数 | 数值 | 代码与说明 |
 | :--- | :--- | :--- |
-| **底盘尺寸** | $300 \times 240 \times 122\text{ mm}$ | `tank_description/urdf/yp100_core.xacro` |
+| **底盘尺寸** | $300 \times 240 \times 122\text{ mm}$ | `tank_description/urdf/farmrobot_core.xacro` |
 | **履带轮半径** | $32.5\text{ mm}$（直径 $65\text{ mm}$） | `wheel_radius = 0.0325` |
 | **两条履带间距** | $0.22\text{ m}$（$220\text{ mm}$） | `wheel_separation = 0.22` |
 | **整车质量** | $2.5\text{ kg}$ | 包含底盘、4S 电池、Jetson 和 LiDAR |

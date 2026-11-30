@@ -14,13 +14,13 @@ Visualization Manager:
       Enabled: true
       Description Source: Topic
       Description Topic:
-        Value: /robot_description
+        Value: /farmrobot/robot_description
         Durability Policy: Transient Local
     - Class: rviz_default_plugins/PointCloud2
       Name: LiDAR
       Enabled: true
       Topic:
-        Value: /scan_cloud
+        Value: /farmrobot/scan_cloud
         Reliability Policy: Best Effort
         Durability Policy: Volatile
       Style: Points

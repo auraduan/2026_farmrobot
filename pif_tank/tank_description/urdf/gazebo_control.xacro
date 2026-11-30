@@ -2,7 +2,11 @@
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
 
   <gazebo>
-    <plugin name="diff_drive_controller" filename="libgazebo_ros_diff_drive.so">
+    <plugin name="farmrobot_diff_drive" filename="libgazebo_ros_diff_drive.so">
+
+      <ros>
+        <remapping>odom:=/farmrobot/odom</remapping>
+      </ros>
 
       <!-- Update rate in Hz -->
       <update_rate>50</update_rate>
@@ -11,7 +15,7 @@
       <left_joint>left_wheel_joint</left_joint>
       <right_joint>right_wheel_joint</right_joint>
 
-      <!-- Kinematics properties (YP100) -->
+      <!-- Kinematics properties (farmrobot) -->
       <wheel_separation>0.220</wheel_separation>
       <wheel_diameter>0.065</wheel_diameter>
 

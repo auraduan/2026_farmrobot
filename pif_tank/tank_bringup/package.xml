@@ -3,7 +3,7 @@
 <package format="3">
   <name>tank_bringup</name>
   <version>1.0.0</version>
-  <description>Top-level launch scripts for YP100 Tank Simulation, SLAM, and Nav2</description>
+  <description>Top-level launch scripts for farmrobot Simulation, SLAM, and Nav2</description>
   <maintainer email="770004htb@gmail.com">Hang Tuan Bao</maintainer>
   <license>MIT</license>
 

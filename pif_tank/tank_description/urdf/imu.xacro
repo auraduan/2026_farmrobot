@@ -77,9 +77,9 @@
           </z>
         </linear_acceleration>
       </imu>
-      <plugin name="imu_controller" filename="libgazebo_ros_imu_sensor.so">
+      <plugin name="farmrobot_imu" filename="libgazebo_ros_imu_sensor.so">
         <ros>
-          <remapping>~/out:=imu/data</remapping>
+          <remapping>~/out:=/farmrobot/imu/data</remapping>
         </ros>
         <initial_orientation_as_reference>false</initial_orientation_as_reference>
         <frame_name>imu_link</frame_name>

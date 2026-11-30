@@ -3,7 +3,7 @@
 <package format="3">
   <name>tank_gazebo</name>
   <version>1.0.0</version>
-  <description>Gazebo simulation environment and worlds for YP100 Tracked Robot Tank</description>
+  <description>Gazebo simulation environment and worlds for farmrobot</description>
   <maintainer email="770004htb@gmail.com">Hang Tuan Bao</maintainer>
   <license>MIT</license>
 

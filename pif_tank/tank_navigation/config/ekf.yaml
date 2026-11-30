@@ -1,8 +1,8 @@
 # Configuration for robot_localization EKF node
-# Fuses /odom (vx, vyaw) and /imu/data (yaw, vyaw)
+# Fuses /farmrobot/odom (vx, vyaw) and /farmrobot/imu/data (yaw, vyaw)
 # Broadcasts TF: odom -> base_footprint
 
-ekf_filter_node:
+farmrobot_ekf:
   ros__parameters:
     frequency: 30.0
     two_d_mode: true
@@ -22,7 +22,7 @@ ekf_filter_node:
 
     # 1. Wheel Odometry from Gazebo diff-drive plugin
     # Only fuse velocity (vx, vyaw). Do NOT fuse absolute X, Y to prevent frame conflicts with IMU yaw
-    odom0: odom
+    odom0: /farmrobot/odom
     odom0_config: [false, false, false,
                    false, false, false,
                    true,  false, false,
@@ -36,7 +36,7 @@ ekf_filter_node:
     # 2. IMU Sensor (BNO055 / MPU6050)
     # Fuse orientation (yaw) and angular velocity (vyaw).
     # NEVER fuse linear acceleration (ax, ay, az) because double integration creates massive drift!
-    imu0: imu/data
+    imu0: /farmrobot/imu/data
     imu0_config: [false, false, false,
                   false, false, true,
                   false, false, false,

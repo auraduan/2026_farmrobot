@@ -16,13 +16,15 @@ def generate_launch_description():
     world_file = LaunchConfiguration('world', default=os.path.join(pkg_tank_gazebo, 'worlds', 'indoor_obstacle.world'))
 
     # Robot Description from Xacro wrapped in ParameterValue for ROS 2 Humble compatibility
-    xacro_file = os.path.join(pkg_tank_description, 'urdf', 'yp100_tank.urdf.xacro')
+    xacro_file = os.path.join(pkg_tank_description, 'urdf', 'farmrobot.urdf.xacro')
     robot_description = ParameterValue(Command(['xacro ', xacro_file]), value_type=str)
 
     # Robot State Publisher Node
     node_robot_state_publisher = Node(
         package='robot_state_publisher',
         executable='robot_state_publisher',
+        name='farmrobot_state_publisher',
+        remappings=[('robot_description', '/farmrobot/robot_description')],
         output='screen',
         parameters=[{
             'robot_description': robot_description,
@@ -42,9 +44,10 @@ def generate_launch_description():
     node_spawn_entity = Node(
         package='gazebo_ros',
         executable='spawn_entity.py',
+        name='spawn_farmrobot',
         arguments=[
-            '-topic', 'robot_description',
-            '-entity', 'yp100_tank',
+            '-topic', '/farmrobot/robot_description',
+            '-entity', 'farmrobot',
             '-x', '0.0',
             '-y', '0.0',
             '-z', '0.05'

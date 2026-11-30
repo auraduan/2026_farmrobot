@@ -14,7 +14,8 @@ def generate_launch_description():
     node_ekf = Node(
         package='robot_localization',
         executable='ekf_node',
-        name='ekf_filter_node',
+        name='farmrobot_ekf',
+        remappings=[('odometry/filtered', '/farmrobot/odometry/filtered')],
         output='screen',
         parameters=[ekf_config_path, {'use_sim_time': use_sim_time}]
     )

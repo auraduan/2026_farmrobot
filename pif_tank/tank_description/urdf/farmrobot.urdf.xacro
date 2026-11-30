@@ -1,8 +1,8 @@
 <?xml version="1.0"?>
-<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="yp100_tank">
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="farmrobot">
 
   <!-- Core Physical & Kinematic Model -->
-  <xacro:include filename="yp100_core.xacro"/>
+  <xacro:include filename="farmrobot_core.xacro"/>
 
   <!-- Gazebo Differential Drive Plugin -->
   <xacro:include filename="gazebo_control.xacro"/>
