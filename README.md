@@ -163,7 +163,7 @@ ros2 launch farmrobot_bringup tank_nav.launch.py map:="$PWD/maps/my_map.yaml"
 | :--- | :--- | :--- |
 | **底盘尺寸** | $300 \times 240 \times 122\text{ mm}$ | `farmrobot_description/urdf/farmrobot_core.xacro` |
 | **履带轮半径** | $32.5\text{ mm}$（直径 $65\text{ mm}$） | `wheel_radius = 0.0325` |
-| **两条履带间距** | $0.22\text{ m}$（$220\text{ mm}$） | `wheel_separation = 0.22` |
+| **两条履带间距** | $0.22\text{ m}$ | `wheel_separation = 0.22` |
 | **整车质量** | $2.5\text{ kg}$ | 包含底盘、4S 电池、Jetson 和 LiDAR |
 | **Nav2 机器人轮廓** | $320 \times 260\text{ mm}$ 的矩形 | `[[0.16, 0.13], [0.16, -0.13], [-0.16, -0.13], [-0.16, 0.13]]` |
 | **激光雷达** | RPLIDAR A2M12 | 量程 12 m，扫描角度 360°，频率 10 Hz |
