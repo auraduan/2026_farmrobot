@@ -1,6 +1,6 @@
 # 🤖farmrobot 履带式机器人仿真（ROS 2 Humble + Gazebo Classic）
 
-本仓库提供 ** PIF TANK ** 履带式机器人的独立仿真包，在 **Ubuntu 22.04 LTS** 上使用 **ROS 2 Humble** 和 **Gazebo Classic（Gazebo 11）** 运行。
+本仓库提供 **farmrobot** 履带式机器人的仿真包，在 **Ubuntu 22.04 LTS** 上使用 **ROS 2 Humble** 和 **Gazebo Classic（Gazebo 11）** 运行。
 
 ---
 
@@ -44,26 +44,17 @@ sudo apt update && sudo apt install -y \
 
 ---
 
-## 🚀 3. 克隆与构建
+## 🚀 3. 构建工作空间
 
-### 3.1. 创建 ROS 2 工作空间并克隆仓库
-
-```bash
-mkdir -p ~/ros2_ws/src
-cd ~/ros2_ws/src
-git clone https://github.com/khuy747/yp100_tank_sim.git
-```
-
-### 3.2. 使用 Colcon 构建
+仓库根目录就是 ROS 2 工作空间。进入包含 `Dockerfile` 和四个 `farmrobot_*` 功能包的目录后执行：
 
 ```bash
-cd ~/ros2_ws
 source /opt/ros/humble/setup.bash
 colcon build --symlink-install
 source install/setup.bash
 ```
 
-*提示：将 `source ~/ros2_ws/install/setup.bash` 添加到 `~/.bashrc`，每次打开终端时就会自动加载工作空间环境。*
+每次打开新终端时，在仓库根目录执行 `source install/setup.bash`。
 
 ---
 
@@ -107,7 +98,7 @@ ros2 launch farmrobot_bringup tank_pointcloud.launch.py
 
 展示窗口会用 `PointCloud2` 显示 `/farmrobot/scan_cloud`。点云来自 `/farmrobot/scan` 的单层水平扫描，机器人移动时会实时更新。原始 `/farmrobot/scan` 仍可用于 SLAM 和导航。原生安装需要 `ros-humble-rviz2` 和 `ros-humble-pointcloud-to-laserscan`，下方 Docker 方案已安装这两个包。
 
-在 Windows 的 WSLg 中，从外层 `robot/` 目录执行以下命令。该目录下应同时有 `Dockerfile` 和 `farmrobot/` 源码目录。若只有前面克隆的 ROS 2 源码，请使用上面的原生启动方式。
+在 Windows 的 WSLg 中，从包含 `Dockerfile` 的仓库根目录执行以下命令。
 
 ```bash
 docker build -t pif-tank:pointcloud .
@@ -139,11 +130,11 @@ ros2 run farmrobot_bringup teleop_wasd
 ```
 
 2. 在 RViz2 中观察二维地图逐步生成。
-3. 建图完成后，将调试地图保存到工作空间的 `maps/` 目录。
+3. 建图完成后，在仓库根目录执行以下命令，将调试地图保存到 `maps/`。
 
 ```bash
-mkdir -p "$HOME/ros2_ws/maps"
-ros2 run nav2_map_server map_saver_cli -f "$HOME/ros2_ws/maps/my_map"
+mkdir -p maps
+ros2 run nav2_map_server map_saver_cli -f "$PWD/maps/my_map"
 ```
 
 *该命令会生成两个文件 `my_map.yaml` 和 `my_map.pgm`。*
@@ -152,10 +143,10 @@ ros2 run nav2_map_server map_saver_cli -f "$HOME/ros2_ws/maps/my_map"
 
 ### 模式 3：使用 Nav2 自主导航
 
-先按模式 2 保存地图，再通过 `map:=` 传入地图 YAML 的绝对路径。启动文件默认引用的 `sample_map.yaml` 未随源码提供。
+先按模式 2 保存地图，再在仓库根目录启动，通过 `map:=` 传入地图 YAML 的绝对路径。启动文件默认引用的 `sample_map.yaml` 未随源码提供。
 
 ```bash
-ros2 launch farmrobot_bringup tank_nav.launch.py map:="$HOME/ros2_ws/maps/my_map.yaml"
+ros2 launch farmrobot_bringup tank_nav.launch.py map:="$PWD/maps/my_map.yaml"
 ```
 
 **在 RViz2 中操作**

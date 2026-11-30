@@ -1,2 +1,20 @@
+# ROS 2 build artifacts
+build/
+install/
+log/
+.colcon/
+
 # 本地仿真场景备份
 /backups/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# IDE and OS
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store

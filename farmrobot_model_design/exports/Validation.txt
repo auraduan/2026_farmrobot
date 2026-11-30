@@ -1,0 +1,7 @@
+Reopen warning code: 0
+ForceRebuild3: True
+Components including nested: 54
+Interferences: 0
+Missing or unresolved component references: 0
+Track instance 1 XYZ mm: 0, -167.5, -74
+Track instance 2 XYZ mm: 0, 167.5, -74

@@ -1,0 +1,20 @@
+{
+  "overallLength": 600,
+  "chassisLength": 500,
+  "bodyLength": 420,
+  "bodyWidth": 250,
+  "bodyHeight": 260,
+  "chassisThickness": 12,
+  "trackLength": 500,
+  "trackWidth": 85,
+  "trackHeight": 160,
+  "trackThickness": 12,
+  "mainWheelDiameter": 130,
+  "roadWheelDiameter": 70,
+  "frontAngle": 50,
+  "gimbalHeight": 90,
+  "sensorLength": 80,
+  "sensorWidth": 50,
+  "sensorHeight": 40,
+  "chassisWidth": 246
+}
