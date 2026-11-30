@@ -33,7 +33,7 @@
   <link name="base_link">
     <visual name="tracked_body">
       <geometry>
-        <mesh filename="file://$(find tank_description)/urdf/tracked_body.dae"/>
+        <mesh filename="file://$(find farmrobot_description)/urdf/tracked_body.dae"/>
       </geometry>
     </visual>
     <collision>

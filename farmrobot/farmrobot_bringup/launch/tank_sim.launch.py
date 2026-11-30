@@ -14,7 +14,7 @@ def include_launch(package, filename, **arguments):
 
 def generate_launch_description():
     default_world = PathJoinSubstitution([
-        FindPackageShare('tank_gazebo'), 'worlds', 'indoor_obstacle.world'
+        FindPackageShare('farmrobot_gazebo'), 'worlds', 'indoor_obstacle.world'
     ])
     use_sim_time = LaunchConfiguration('use_sim_time')
 
@@ -26,10 +26,10 @@ def generate_launch_description():
             'world', default_value=default_world, description='Gazebo 场景文件'
         ),
         include_launch(
-            'tank_gazebo',
+            'farmrobot_gazebo',
             'sim.launch.py',
             world=LaunchConfiguration('world'),
             use_sim_time=use_sim_time,
         ),
-        include_launch('tank_navigation', 'ekf.launch.py', use_sim_time=use_sim_time),
+        include_launch('farmrobot_navigation', 'ekf.launch.py', use_sim_time=use_sim_time),
     ])

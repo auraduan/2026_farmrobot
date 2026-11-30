@@ -8,7 +8,7 @@ from launch_ros.substitutions import FindPackageShare
 def generate_launch_description():
     clock_parameters = [{'use_sim_time': LaunchConfiguration('use_sim_time')}]
     rviz_config = PathJoinSubstitution([
-        FindPackageShare('tank_bringup'), 'rviz', 'tank_pointcloud.rviz'
+        FindPackageShare('farmrobot_bringup'), 'rviz', 'tank_pointcloud.rviz'
     ])
     scan_converter = Node(
         package='pointcloud_to_laserscan',

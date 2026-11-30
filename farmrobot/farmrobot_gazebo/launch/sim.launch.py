@@ -8,15 +8,15 @@ from launch_ros.actions import Node
 from launch_ros.parameter_descriptions import ParameterValue
 
 def generate_launch_description():
-    pkg_tank_description = get_package_share_directory('tank_description')
-    pkg_tank_gazebo = get_package_share_directory('tank_gazebo')
+    pkg_farmrobot_description = get_package_share_directory('farmrobot_description')
+    pkg_farmrobot_gazebo = get_package_share_directory('farmrobot_gazebo')
     pkg_gazebo_ros = get_package_share_directory('gazebo_ros')
 
     use_sim_time = LaunchConfiguration('use_sim_time', default='true')
-    world_file = LaunchConfiguration('world', default=os.path.join(pkg_tank_gazebo, 'worlds', 'indoor_obstacle.world'))
+    world_file = LaunchConfiguration('world', default=os.path.join(pkg_farmrobot_gazebo, 'worlds', 'indoor_obstacle.world'))
 
     # Robot Description from Xacro wrapped in ParameterValue for ROS 2 Humble compatibility
-    xacro_file = os.path.join(pkg_tank_description, 'urdf', 'farmrobot.urdf.xacro')
+    xacro_file = os.path.join(pkg_farmrobot_description, 'urdf', 'farmrobot.urdf.xacro')
     robot_description = ParameterValue(Command(['xacro ', xacro_file]), value_type=str)
 
     # Robot State Publisher Node
@@ -63,7 +63,7 @@ def generate_launch_description():
         ),
         DeclareLaunchArgument(
             'world',
-            default_value=os.path.join(pkg_tank_gazebo, 'worlds', 'indoor_obstacle.world'),
+            default_value=os.path.join(pkg_farmrobot_gazebo, 'worlds', 'indoor_obstacle.world'),
             description='Gazebo 场景文件的路径'
         ),
         node_robot_state_publisher,

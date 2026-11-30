@@ -6,7 +6,7 @@ from launch.substitutions import LaunchConfiguration
 from launch_ros.actions import Node
 
 def generate_launch_description():
-    pkg_share = get_package_share_directory('tank_navigation')
+    pkg_share = get_package_share_directory('farmrobot_navigation')
     ekf_config_path = os.path.join(pkg_share, 'config', 'ekf.yaml')
 
     use_sim_time = LaunchConfiguration('use_sim_time', default='true')
